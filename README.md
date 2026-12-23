@@ -43,6 +43,12 @@ No monthly subscriptions. No waiting for invite-only manual approvals. Own the c
 
 ---
 
+## 🎥 Full Live Backtest Video Demos (YouTube)
+- 🇪🇸 **Demo en Español (TradingView + Bot n8n Telegram)**: https://youtu.be/VCoO43c09nU
+- 🇷🇺 **Видеоурок на русском (TradingView + Бот n8n Telegram)**: https://youtu.be/lMf20dMCa8I
+
+---
+
 ## ⚡ Quick Start (Free Lite Script — 60 Seconds)
 1. Open `QuantGuard_Lite_Free_v6.pine` in this repo and copy the code.
 2. Open [TradingView](https://www.tradingview.com/) -> **Pine Editor** -> paste -> **Add to chart**.
