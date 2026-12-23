@@ -49,6 +49,11 @@ No monthly subscriptions. No waiting for invite-only manual approvals. Own the c
 
 ---
 
+## 📣 Free Templates & Updates (Telegram)
+- 🇷🇺 **Новые бесплатные шаблоны n8n, Ollama и TradingView (Telegram)**: https://t.me/n8n_autoflow_ru
+
+---
+
 ## ⚡ Quick Start (Free Lite Script — 60 Seconds)
 1. Open `QuantGuard_Lite_Free_v6.pine` in this repo and copy the code.
 2. Open [TradingView](https://www.tradingview.com/) -> **Pine Editor** -> paste -> **Add to chart**.
