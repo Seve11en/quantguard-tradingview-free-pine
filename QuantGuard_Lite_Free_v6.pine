@@ -1,0 +1,56 @@
+// ============================================================================
+// QuantGuard LITE (Free Open-Source Edition) — Market Regime & Chop Shield
+// Language: TradingView Pine Script v6 | License: MIT
+// Upgrade to QuantGuard PRO ($29 USDT, Instant 24/7 Auto-Delivery):
+//   -> Unlocks Non-Repainting Donchian & Supertrend Signal Engines
+//   -> Dynamic ATR Stop-Loss + Partial TP1/BE + Chandelier Trailing Stop
+//   -> Live Quant Position Sizing HUD (Exact Coin Qty & Risk USDT)
+//   -> Strategy Backtester (0.05% Fees + Slippage) + Telegram/n8n Webhooks
+//   👉 https://leadradar-store.onrender.com/?product=quantguard-pro&lang=en
+// ============================================================================
+//@version=6
+indicator("QuantGuard LITE [Free Regime & Chop Shield]", shorttitle="QuantGuard LITE", overlay=true)
+
+grpTrend = "1. Trend Cloud Settings"
+fastLen  = input.int(20, "Fast EMA", minval=5, maxval=100, group=grpTrend)
+slowLen  = input.int(50, "Slow EMA", minval=10, maxval=200, group=grpTrend)
+macroLen = input.int(150, "Macro Trend EMA", minval=50, maxval=400, group=grpTrend)
+
+grpChop = "2. Dual Chop Shield (ADX + Choppiness Index)"
+adxLen     = input.int(14, "ADX Length", minval=5, maxval=50, group=grpChop)
+adxMin     = input.float(20.0, "Minimum ADX for Valid Trend", minval=10.0, maxval=45.0, group=grpChop)
+chopLen    = input.int(14, "Choppiness Index Length", minval=5, maxval=50, group=grpChop)
+chopMax    = input.float(55.0, "Max Choppiness Index", minval=35.0, maxval=70.0, group=grpChop)
+showChopBg = input.bool(true, "Shade Sideways / Chop Zones", group=grpChop)
+
+emaFast  = ta.ema(close, fastLen)
+emaSlow  = ta.ema(close, slowLen)
+emaMacro = ta.ema(close, macroLen)
+
+[diPlus, diMinus, adxVal] = ta.dmi(adxLen, adxLen)
+trSum   = math.sum(ta.tr(true), chopLen)
+chopRng = ta.highest(high, chopLen) - ta.lowest(low, chopLen)
+chopIdx = chopRng > 0 and trSum > 0 ? 100.0 * math.log10(trSum / chopRng) / math.log10(chopLen) : 50.0
+
+isTrending = adxVal >= adxMin and chopIdx <= chopMax
+isBull     = isTrending and emaFast > emaSlow and close > emaMacro
+isBear     = isTrending and emaFast < emaSlow and close < emaMacro
+
+pF = plot(emaFast, "Fast EMA", color=color.new(#38bdf8, 20), linewidth=1)
+pS = plot(emaSlow, "Slow EMA", color=color.new(#818cf8, 25), linewidth=1)
+plot(emaMacro, "Macro EMA", color=color.new(#f59e0b, 30), linewidth=2)
+fill(pF, pS, color=emaFast >= emaSlow ? color.new(#10b981, 86) : color.new(#ef4444, 86), title="Trend Cloud")
+bgcolor(showChopBg and not isTrending ? color.new(#64748b, 90) : na, title="Chop Shield Active")
+
+var table liteHud = table.new(position.top_right, 2, 4, bgcolor=color.new(#0f172a, 12), border_color=#334155, border_width=1)
+if barstate.islast
+    string reg = not isTrending ? "CHOP / NO TRADE" : (isBull ? "TREND BULL" : (isBear ? "TREND BEAR" : "NEUTRAL"))
+    color col  = not isTrending ? #f59e0b : (isBull ? #10b981 : (isBear ? #ef4444 : #94a3b8))
+    table.cell(liteHud, 0, 0, "QUANTGUARD LITE", text_color=#052e16, bgcolor=#38bdf8, text_size=size.small, text_halign=text.align_left)
+    table.cell(liteHud, 1, 0, "FREE v6", text_color=#052e16, bgcolor=#38bdf8, text_size=size.small, text_halign=text.align_right)
+    table.cell(liteHud, 0, 1, "Market Regime", text_color=#94a3b8, text_size=size.small, text_halign=text.align_left)
+    table.cell(liteHud, 1, 1, reg, text_color=col, text_size=size.small, text_halign=text.align_right)
+    table.cell(liteHud, 0, 2, "ADX / CHOP", text_color=#94a3b8, text_size=size.small, text_halign=text.align_left)
+    table.cell(liteHud, 1, 2, str.tostring(adxVal, "#.1") + " / " + str.tostring(chopIdx, "#.1"), text_color=#f1f5f9, text_size=size.small, text_halign=text.align_right)
+    table.cell(liteHud, 0, 3, "Pro Risk HUD & Alerts", text_color=#94a3b8, text_size=size.small, text_halign=text.align_left)
+    table.cell(liteHud, 1, 3, "Unlocked in PRO", text_color=#34d399, text_size=size.small, text_halign=text.align_right)
