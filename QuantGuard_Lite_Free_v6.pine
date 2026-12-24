@@ -20,8 +20,9 @@ grpChop = "2. Dual Chop Shield (ADX + Choppiness Index)"
 adxLen     = input.int(14, "ADX Length", minval=5, maxval=50, group=grpChop)
 adxMin     = input.float(20.0, "Minimum ADX for Valid Trend", minval=10.0, maxval=45.0, group=grpChop)
 chopLen    = input.int(14, "Choppiness Index Length", minval=5, maxval=50, group=grpChop)
-chopMax    = input.float(55.0, "Max Choppiness Index", minval=35.0, maxval=70.0, group=grpChop)
-showChopBg = input.bool(true, "Shade Sideways / Chop Zones", group=grpChop)
+chopMax        = input.float(55.0, "Max Choppiness Index", minval=35.0, maxval=70.0, group=grpChop)
+showChopBg     = input.bool(true, "Shade Sideways / Chop Zones", group=grpChop)
+confirmOnClose = input.bool(true, "Latch Regime on Confirmed Bar Close", group=grpChop)
 
 emaFast  = ta.ema(close, fastLen)
 emaSlow  = ta.ema(close, slowLen)
@@ -32,9 +33,14 @@ trSum   = math.sum(ta.tr(true), chopLen)
 chopRng = ta.highest(high, chopLen) - ta.lowest(low, chopLen)
 chopIdx = chopRng > 0 and trSum > 0 ? 100.0 * math.log10(trSum / chopRng) / math.log10(chopLen) : 50.0
 
-isTrending = adxVal >= adxMin and chopIdx <= chopMax
-isBull     = isTrending and emaFast > emaSlow and close > emaMacro
-isBear     = isTrending and emaFast < emaSlow and close < emaMacro
+bool rawTrending = adxVal >= adxMin and chopIdx <= chopMax
+var bool latchedTrending = true
+if barstate.isconfirmed
+    latchedTrending := rawTrending
+
+bool isTrending = confirmOnClose ? latchedTrending : rawTrending
+bool isBull     = isTrending and emaFast > emaSlow and close > emaMacro
+bool isBear     = isTrending and emaFast < emaSlow and close < emaMacro
 
 pF = plot(emaFast, "Fast EMA", color=color.new(#38bdf8, 20), linewidth=1)
 pS = plot(emaSlow, "Slow EMA", color=color.new(#818cf8, 25), linewidth=1)
