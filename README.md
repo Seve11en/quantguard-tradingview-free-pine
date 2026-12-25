@@ -16,7 +16,7 @@ After community reviewers challenged our initial 1,000-bar test to run a **full 
 
 - **Key Discovery**: On a 20-bar Donchian breakout engine over 3 full years, **`ADX(14) >= 20` actually hurt return on all 3 pairs** because Wilder's double-RMA smoothing lags early breakout ignition (blocking fresh `+8.7R` trend starts while ADX is still `< 20`).
 - **What Survived**: **`CHOP-Only` (`<= 50–55`)** beat Unfiltered Base, ADX-Only, and Dual Both on **Net Return and Profit Factor across ALL 3 PAIRS** over 3 years (`127–145` closed trades per pair), because Choppiness Index measures instantaneous range expansion with zero recursive lag.
-- **v1.1 Code Upgrade**: `QuantGuard_Lite_Free_v6.pine` now includes a **`Regime Filter Mode`** dropdown (`CHOP-Only (Breakout)` [default], `Dual (ADX + CHOP)`, or `ADX-Only`) plus a `confirmOnClose` toggle (`true` by default) that strictly latches background shading on confirmed bar close.
+- **v1.1 / v1.1.1 Code Upgrade**: `QuantGuard_Lite_Free_v6.pine` now includes a **`Regime Filter Mode`** dropdown (`CHOP-Only (Breakout)` [default], `Dual (ADX + CHOP)`, or `ADX-Only`) plus a `confirmOnClose` toggle (`true` by default) that strictly latches background shading on confirmed bar close. Per follow-up community peer review, the default `Max Choppiness Index` stays at the unbiased prior **`55.0`** (beats unfiltered baseline in **7/9** independent rolling pair-years vs **6/9** for `52.0` and **3/9** for `ADX >= 20`), with `50.0–52.0` documented as a tighter range-cut preset.
 
 ---
 
@@ -30,8 +30,7 @@ Every test uses **6,576 closed Binance Spot 4H candles per pair** (`2023-12-25` 
 | **BTCUSDT** | `+13.40%` | `+31.66%` · DD `10.3%` (`137`) | `+20.88%` · DD `16.1%` (`114`) | **`+34.58%`** · DD `10.5%` (`132`) | **`+33.29%`** · DD `10.7%` (`129`) | `+25.37%` · DD `15.3%` (`110`) |
 | **SOLUSDT** | `-50.48%` | `-3.32%` · DD `19.8%` (`148`) | `-7.50%` · DD `19.6%` (`120`) | **`-1.87%`** · DD `19.6%` (`145`) | **`+1.10%`** · DD **`16.5%`** (`137`) | `-7.28%` · DD `19.2%` (`118`) |
 
-- **Robustness Note**: `CHOP-Only <= 50` also outperformed Unfiltered Base on all 3 pairs (`ETH +20.16%`, `BTC +32.63%`, `SOL +3.11%` with Max DD cut to `14.65%`), confirming a genuine neighboring-cell plateau across `50–55`.
-- **Full Audit Data & 3×3 Sensitivity Grids**: See [audit/ablation_3y_report.md](audit/ablation_3y_report.md) for the complete unpooled per-pair tables, filtered winners vs. losers breakdown, and exact trade counts (`n`) in every cell.
+- **Robustness & Concentration Audit (v1.1.1 Addendum)**: `CHOP-Only <= 50` also outperformed Unfiltered Base on all 3 pairs (`ETH +20.16%`, `BTC +32.63%`, `SOL +3.11%` with Max DD cut to `14.65%`), confirming a genuine neighboring-cell plateau across `50–55`. Year-by-year rolling splits (independent `$10k` resets) show the unbiased prior `CHOP <= 55` beats baseline in **7/9** pair-years (vs `6/9` for `52` and `3/9` for `ADX >= 20`). Full **Live-Only Freed-Slot Entry** decomposition (including ETH concentration caveats) and **3×3 Sensitivity Grids** are published in [audit/ablation_3y_report.md](audit/ablation_3y_report.md).
 
 ![3-Year Binance 4H Ablation](audit/chart_01_ablation_3y.png)
 
@@ -58,9 +57,9 @@ No monthly subscriptions. No waiting for invite-only manual approvals. Own the c
 ---
 
 ## 🎥 Full Live Backtest Video Demos (YouTube)
-- 🇬🇧 **English Walkthrough (QuantGuard Lab)**: https://youtu.be/tZZ1beESIFQ · [Shorts](https://youtube.com/shorts/8xcwRvYr3aM)
-- 🇪🇸 **Demo en Español (TradingView + Bot n8n Telegram)**: https://youtu.be/VCoO43c09nU
-- 🇷🇺 **Видеоурок на русском (TradingView + Бот n8n Telegram)**: https://youtu.be/lMf20dMCa8I
+- 🇬🇧 **English Walkthrough (QuantGuard Lab)**: https://youtu.be/tZZ1beESIFQ · [Shorts #1](https://youtube.com/shorts/8xcwRvYr3aM) · [3Y Ablation Shorts](https://youtube.com/shorts/0rTcKb_NHZs)
+- 🇪🇸 **Demo en Español (TradingView + Bot n8n Telegram)**: https://youtu.be/VCoO43c09nU · [3Y Ablation Shorts](https://youtube.com/shorts/I4IP-soVsgs)
+- 🇷🇺 **Видеоурок на русском (TradingView + Бот n8n Telegram)**: https://youtu.be/lMf20dMCa8I · [3Y Ablation Shorts](https://youtube.com/shorts/PPcGOj5kARc)
 
 ---
 

@@ -1,6 +1,11 @@
 // ============================================================================
 // QuantGuard LITE v1.1 (Free Open-Source Edition) — Market Regime & Chop Shield
 // Language: TradingView Pine Script v6 | License: MIT
+// What's new in v1.1.1 (from community peer review & year-by-year robustness audit):
+//   - Reverted default chopMax back to the unbiased Part 1 prior (55.0), which
+//     beats unfiltered baseline in 7/9 independent rolling pair-years (vs 6/9
+//     for 52.0 and 3/9 for ADX >= 20), avoiding in-sample default tuning.
+//     Tighter range-cut preset (50.0–52.0) remains documented in /audit/.
 // What's new in v1.1 (from our 3-Year / 19,728-Bar Binance 4H Ablation Audit):
 //   - Added selectable Regime Filter Mode: CHOP-Only (recommended for breakout
 //     engines to avoid ADX Wilder-RMA lag), Dual (ADX + CHOP), or ADX-Only.
@@ -23,7 +28,7 @@ macroLen = input.int(150, "Macro Trend EMA", minval=50, maxval=400, group=grpTre
 grpChop = "2. Chop Shield (Choppiness Index & ADX)"
 filterMode     = input.string("CHOP-Only (Breakout)", "Regime Filter Mode", options=["CHOP-Only (Breakout)", "Dual (ADX + CHOP)", "ADX-Only"], tooltip="3Y Binance 4H ablation (19,728 bars): CHOP-Only (<=50-55) avoids ADX lag on early breakouts; Dual gives stricter drawdown gating.", group=grpChop)
 chopLen        = input.int(14, "Choppiness Index Length", minval=5, maxval=50, group=grpChop)
-chopMax        = input.float(52.0, "Max Choppiness Index", minval=35.0, maxval=70.0, tooltip="Robust plateau across 3Y ETH/BTC/SOL 4H: 50.0 to 55.0.", group=grpChop)
+chopMax        = input.float(55.0, "Max Choppiness Index", minval=35.0, maxval=70.0, tooltip="55.0 = unbiased multi-year prior (beats baseline in 7/9 rolling pair-years). 50.0–52.0 = tighter range-cut preset.", group=grpChop)
 adxLen         = input.int(14, "ADX Length", minval=5, maxval=50, group=grpChop)
 adxMin         = input.float(20.0, "Minimum ADX for Valid Trend", minval=10.0, maxval=45.0, group=grpChop)
 showChopBg     = input.bool(true, "Shade Sideways / Chop Zones", group=grpChop)

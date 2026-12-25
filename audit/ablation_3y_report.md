@@ -169,3 +169,40 @@
   - `2026-10-30 00:00` SHORT | PnL `$+15.08` (`+0.10R`) | ADX `17.9` / CHOP `44.2`
   - `2026-11-25 08:00` SHORT | PnL `$-147.58` (`-0.94R`) | ADX `19.7` / CHOP `37.7`
   - `2026-12-03 08:00` SHORT | PnL `$-63.91` (`-0.41R`) | ADX `14.5` / CHOP `39.6`
+
+---
+
+## Community Follow-Up Addendum (v1.1.1): Live-Only Freed-Slot Entries & Year-by-Year Split
+
+Added per Dev.to community peer review to explicitly quantify (a) path-dependent **live-only entries** caught when a skipped baseline trade frees up the single position slot, and (b) **independent rolling-year performance** across `CHOP <= 50 / 52 / 55` vs `ADX >= 20` and `Base`.
+
+### A. Live-Only Entries Decomposition (Full 3-Year Sample, Matched on Exact `(sig_bar, side)`)
+
+| Pair | Filter | Shared Trades (Base → Live) | Base-Only Removed | **Live-Only Entries (n, W/L, Net PnL, Sum R)** |
+| :--- | :--- | :--- | :--- | :--- |
+| **ETHUSDT** | `CHOP <= 55` | 135 (`+$472.78` → `+$500.64`) | 13 (`+$330.82`) | **5 trades (2W/3L, 40.0% WR), `+$1,335.47` (`+8.55R`)** |
+| **BTCUSDT** | `CHOP <= 55` | 123 (`+$3,039.50` → `+$3,059.12`) | 14 (`+$126.16`) | **9 trades (3W/6L, 33.3% WR), `+$398.98` (`+2.91R`)** |
+| **SOLUSDT** | `CHOP <= 55` | 139 (`+$182.65` → `+$187.83`) | 9 (`-$514.22`) | **6 trades (1W/5L, 16.7% WR), `-$374.43` (`-2.07R`)** |
+| **ETHUSDT** | `CHOP <= 52` | 122 (`+$1,225.21` → `+$1,331.52`) | 26 (`-$421.61`) | **11 trades (4W/7L, 36.4% WR), `+$1,179.16` (`+7.64R`)** |
+| **BTCUSDT** | `CHOP <= 52` | 114 (`+$3,391.05` → `+$3,427.57`) | 23 (`-$225.39`) | **15 trades (4W/11L, 26.7% WR), `-$99.06` (`+0.30R`)** |
+| **SOLUSDT** | `CHOP <= 52` | 122 (`+$158.50` → `+$159.60`) | 26 (`-$490.07`) | **15 trades (5W/10L, 33.3% WR), `-$49.48` (`+0.08R`)** |
+
+- **Concentration Caveat (ETH)**: Under `CHOP <= 55`, ETH's live reversal (`+$1,032.51` net delta vs `-$330.82` static counterfactual) is heavily driven by **2 of the 5 live-only entries**: `2025-07-09 LONG` (`+$1,076` / `+6.77R`) and `2024-08-01 SHORT` (`+$514` / `+3.26R`), while the other 3 live-only entries lost `-$254` combined.
+- **Tighter Preset (`CHOP <= 52`)**: Static removed-trade PnL becomes negative on all 3 pairs (`ETH -$421.61`, `BTC -$225.39`, `SOL -$490.07`), while live-only catches are near breakeven in R on BTC (`+0.30R`) and SOL (`+0.08R`); ETH still receives most of its extra live upside from those same two runners.
+
+### B. Independent Year-by-Year Split (Fresh `$10,000` Reset Each Rolling Year)
+
+| Pair & Rolling Year (B&H) | Base | ADX >= 20 | CHOP <= 50 | CHOP <= 52 | CHOP <= 55 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **ETH Y1** (`2023.12–2024.12`, `+51.9%`) | -3.08% (DD 15.2%, `n=54`) | -0.58% (DD 10.8%, `n=45`) | +5.41% (DD 12.1%, `n=46`) | **+7.33%** (DD 10.9%, `n=46`) | +3.71% (DD 11.2%, `n=49`) |
+| **ETH Y2** (`2024.12–2025.12`, `-14.7%`) | **+13.00%** (DD 7.8%, `n=44`) | +11.91% (DD 8.5%, `n=33`) | +11.50% (DD 8.8%, `n=42`) | +12.22% (DD 8.8%, `n=42`) | +12.25% (DD 7.7%, `n=44`) |
+| **ETH Y3** (`2025.12–2026.12`, `-46.8%`) | -0.36% (DD 16.1%, `n=49`) | -3.22% (DD 13.7%, `n=35`) | +2.24% (DD 15.0%, `n=44`) | **+3.88%** (DD 13.7%, `n=45`) | +2.70% (DD 14.6%, `n=46`) |
+| **BTC Y1** (`2023.12–2024.12`, `+125.9%`) | +21.83% (DD 9.0%, `n=44`) | +19.01% (DD 7.4%, `n=36`) | +18.80% (DD 7.9%, `n=41`) | **+22.07%** (DD 7.6%, `n=41`) | +20.66% (DD 7.6%, `n=42`) |
+| **BTC Y2** (`2024.12–2025.12`, `-10.3%`) | -0.84% (DD 7.8%, `n=46`) | -7.13% (DD 10.7%, `n=40`) | +0.80% (DD 7.6%, `n=43`) | -0.45% (DD 7.3%, `n=44`) | **+1.23%** (DD 6.8%, `n=44`) |
+| **BTC Y3** (`2025.12–2026.12`, `-44.0%`) | +10.18% (DD 10.3%, `n=46`) | +9.37% (DD 11.3%, `n=38`) | +10.74% (DD 10.9%, `n=43`) | +9.68% (DD 10.7%, `n=44`) | **+11.39%** (DD 10.4%, `n=45`) |
+| **SOL Y1** (`2023.12–2024.12`, `+61.0%`) | -1.76% (DD 10.2%, `n=49`) | -0.06% (DD 7.8%, `n=37`) | -1.40% (DD 8.5%, `n=45`) | **-1.13%** (DD 8.5%, `n=46`) | -1.14% (DD 10.1%, `n=48`) |
+| **SOL Y2** (`2024.12–2025.12`, `-37.6%`) | +8.21% (DD 7.1%, `n=49`) | -1.65% (DD 7.4%, `n=42`) | +6.25% (DD 8.8%, `n=45`) | +7.49% (DD 6.8%, `n=47`) | **+8.33%** (DD 7.3%, `n=48`) |
+| **SOL Y3** (`2025.12–2026.12`, `-50.7%`) | -9.99% (DD 17.7%, `n=50`) | -5.89% (DD 16.7%, `n=41`) | **-1.58%** (DD 10.8%, `n=40`) | -4.87% (DD 14.8%, `n=44`) | -7.40% (DD 17.0%, `n=48`) |
+
+- **Pair-Years Beating Base**: `CHOP <= 55` **7 / 9** · `CHOP <= 52` **6 / 9** · `CHOP <= 50` **6 / 9** · `ADX >= 20` **3 / 9**.
+- **Default Decision (v1.1.1)**: Reverted `QuantGuard_Lite_Free_v6.pine` default `chopMax` back to the unbiased prior **`55.0`** (avoiding in-sample selection of `52.0` from pooled ETH totals), while keeping `50.0–52.0` documented as the tighter range-cut preset. On SOL, the filter plateau acts primarily as drawdown/damage control (PF `0.98–1.04`) rather than standalone alpha.
